@@ -1,1 +1,18 @@
 
+name: My First Test
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Project Code
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Success Message
+        run: echo "HTML File Found Successfully"
